@@ -236,8 +236,6 @@ const IGNORE = [
 const skipSection = (options: Options) =>
   // Prettier's runner replaces the `<|>` placeholder in the input (range sections are not even parsed)
   "cursorOffset" in options
-  // Rejected by oxfmt's config, not supported yet
-  || options.experimentalTernaries === true
   // Deprecated alias of `bracketSameLine`, which oxfmt's config does not take
   || "jsxBracketSameLine" in options
   // Beyond what oxfmt's config holds (a `u8`), like `printWidth: Infinity` in `parseSection()`

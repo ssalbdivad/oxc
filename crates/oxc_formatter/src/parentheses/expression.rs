@@ -561,6 +561,12 @@ impl NeedsParentheses<'_> for AstNode<'_, '_, ConditionalExpression<'_>> {
         }
 
         let parent = self.parent();
+        if f.options().experimental_ternaries
+            && matches!(parent, AstNodes::ConditionalExpression(parent) if parent.test.span() == self.span())
+        {
+            return false;
+        }
+
         // A pipe's argument too, as Prettier prints it (`a | p: (b ? c : d)`)
         if host_pipe::parent_as_read(parent, f).is_binary_like()
             || matches!(

@@ -147,7 +147,15 @@ impl<'a> Format<'a, JsFormatContext<'a>> for FormatAdjacentArgument<'a, '_> {
 
         if !argument.is_jsx() && has_argument_leading_comments(argument, f) {
             write!(f, [token("("), &block_indent(&argument), token(")")]);
-        } else if argument.is_binaryish() {
+        } else if argument.is_binaryish()
+            || (f.options().experimental_ternaries
+                && matches!(
+                    argument.as_ref(),
+                    Expression::ConditionalExpression(conditional)
+                        if matches!(conditional.consequent, Expression::ConditionalExpression(_))
+                            || matches!(conditional.alternate, Expression::ConditionalExpression(_))
+                ))
+        {
             write!(
                 f,
                 [group(&format_args!(

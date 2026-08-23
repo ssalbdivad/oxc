@@ -58,6 +58,11 @@ impl FixtureFormatter for JsHarness {
                     options.operator_position = OperatorPosition::from_str(s).unwrap_or_default();
                 }
             }
+            "experimentalTernaries" => {
+                if let Some(b) = value.as_bool() {
+                    options.experimental_ternaries = b;
+                }
+            }
             // NOTE: Not a Prettier option
             // fixture test only toggle enabling JSDoc formatting for the fixtures under `js/jsdoc/`.
             // Deliberately a bool, an object form not yet supported.

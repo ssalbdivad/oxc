@@ -103,7 +103,6 @@ Any option not in "Prettier-Compatible Options" below is skipped with a warning,
 | Option                          | Status                                                                    |
 | ------------------------------- | ------------------------------------------------------------------------- |
 | `endOfLine: "auto"`             | Not supported. Use `"lf"` or `"crlf"` explicitly                          |
-| `experimentalTernaries`         | Not supported                                                             |
 | `requirePragma`, `insertPragma` | Not supported                                                             |
 | `parser`                        | Skipped at top-level. In `overrides`, migrated to `associations` if known |
 | `plugins`                       | Only known plugins are migrated (see Step 1)                              |
@@ -159,7 +158,7 @@ However, `--migrate` only migrates the config in the current directory, and does
 ### Prettier-Compatible Options
 
 These options transfer directly with the same behavior:
-`printWidth`, `tabWidth`, `useTabs`, `semi`, `singleQuote`, `jsxSingleQuote`, `quoteProps`, `trailingComma`, `arrowParens`, `bracketSpacing`, `bracketSameLine`, `objectWrap`, `experimentalOperatorPosition`, `endOfLine`, `proseWrap`, `htmlWhitespaceSensitivity`, `singleAttributePerLine`, `vueIndentScriptAndStyle`, `embeddedLanguageFormatting`
+`printWidth`, `tabWidth`, `useTabs`, `semi`, `singleQuote`, `jsxSingleQuote`, `quoteProps`, `trailingComma`, `arrowParens`, `bracketSpacing`, `bracketSameLine`, `objectWrap`, `experimentalOperatorPosition`, `experimentalTernaries`, `endOfLine`, `proseWrap`, `htmlWhitespaceSensitivity`, `singleAttributePerLine`, `vueIndentScriptAndStyle`, `embeddedLanguageFormatting`
 
 ## Step 3: Configure Oxfmt Extensions
 
