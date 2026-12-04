@@ -607,6 +607,9 @@ pub fn format_conditional_like_with_assignment_layout<'a>(
     assignment_layout: Option<AssignmentLikeLayout>,
     f: &mut JsFormatter<'_, 'a>,
 ) {
+    // Called in place of the node's own `fmt`, so its leading comments are printed here.
+    // Left to the test, they would land inside the test group and force it to break.
+    FormatLeadingComments::Node(conditional.span()).fmt(f);
     FormatConditionalLike {
         conditional: &conditional,
         options: FormatConditionalLikeOptions { jsx_chain: false, assignment_layout },
