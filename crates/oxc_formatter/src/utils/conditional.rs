@@ -941,7 +941,8 @@ impl<'a> FormatConditionalLike<'a, '_> {
 
             let fill_tab = format_with(|f| {
                 if use_tabs {
-                    write!(f, [text("\t")]);
+                    // Zero width, as Prettier's `getStringWidth` ignores control characters
+                    write!(f, [text("\t").with_width(0)]);
                 } else {
                     const SPACES: &str = "                                ";
                     write!(f, [text(&SPACES[..usize::from(fill_width)])]);

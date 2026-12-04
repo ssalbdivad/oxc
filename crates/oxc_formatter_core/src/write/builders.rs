@@ -308,6 +308,17 @@ pub struct Text<'a> {
 }
 
 impl Text<'_> {
+    /// Measures the text as `width` columns instead of its computed width.
+    ///
+    /// For text Prettier measures differently from its printed columns, like a literal `\t`,
+    /// which Prettier's `getStringWidth` counts as zero width (a control character).
+    #[must_use]
+    pub fn with_width(mut self, width: u32) -> Self {
+        debug_assert!(!self.text.contains('\n'), "a text with a fixed width must be a single line");
+        self.width = Some(TextWidth::single(width));
+        self
+    }
+
     /// Prints embedded newlines literally but does NOT force enclosing groups to expand
     /// (Prettier's `replaceEndOfLine(..., literallineWithoutBreakParent)`).
     ///
